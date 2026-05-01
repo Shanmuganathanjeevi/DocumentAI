@@ -377,7 +377,7 @@ Groq supports multiple models. Fastest to most capable:
 
 ```python
 # Current (balanced)
-model = "mixtral-8x7b-32768"
+model = "llama-3.1-8b-instant"
 
 # Faster (less capable)
 model = "gemma-7b-it"
@@ -437,29 +437,6 @@ On a typical 10-page document:
 
 ---
 
-## 🎯 Learning Outcomes
-
-After building this, you understand:
-
-✅ **RAG Architecture**: How modern AI systems work
-✅ **Vector Embeddings**: Converting text to numbers
-✅ **Vector Search**: Finding similar documents quickly
-✅ **API Integration**: Working with cloud services
-✅ **Prompt Engineering**: Crafting questions for LLMs
-✅ **Production Patterns**: Error handling, logging, etc.
-
----
-
-## 📝 Next Steps (After Completing This)
-
-1. **Add Web UI**: Create a Flask/FastAPI web interface
-2. **Multi-document**: Support multiple documents simultaneously
-3. **Chat Memory**: Remember conversation history
-4. **Performance**: Add caching and optimization
-5. **Deployment**: Host on cloud platform (free tier)
-
----
-
 ## 📚 Resources
 
 - **Groq Docs**: https://console.groq.com/docs
@@ -474,25 +451,4 @@ After building this, you understand:
 MIT License - Free to use and modify
 
 ---
-
-## 🙋 Questions?
-
-This project is designed to be learnable. Every line has comments explaining:
-- **What** it does
-- **Why** it does it
-- **How** it works
-
-Read the code comments first. They're your best resource.
-
----
-
-## 🎉 You Did It!
-
-You now have a professional RAG system on your GitHub. This demonstrates:
-- ✅ Understanding of modern AI architecture
-- ✅ Real API integration skills
-- ✅ Clean, production-ready code
-- ✅ Thoughtful documentation
-
-**That's portfolio-grade work.**
 
