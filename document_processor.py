@@ -17,6 +17,7 @@ Think of it like:
 from sentence_transformers import SentenceTransformer
 import chromadb
 from typing import List
+from pypdf import PdfReader
 
 
 class DocumentProcessor:
@@ -132,7 +133,7 @@ class DocumentProcessor:
         # Step 4: Convert chunks to embeddings
         # This is where we convert text to numbers
         print("Creating embeddings...")
-        embeddings = self.model.encode(chunks, show_progress_bar=False)
+        embeddings = self.model.encode(chunks, show_progress_bar=True)
         
         # Step 5: Store in ChromaDB
         print("Storing in database...")
@@ -173,7 +174,7 @@ class DocumentProcessor:
         """
         # Convert query to embedding
         # Same model as chunks, so embeddings are comparable
-        query_embedding = self.model.encode(query, show_progress_bar=False)
+        query_embedding = self.model.encode(query, show_progress_bar=True)
         
         # Search ChromaDB
         # Cosine similarity finds most similar chunks
@@ -188,4 +189,7 @@ class DocumentProcessor:
             return results['documents'][0]  # Return the list of chunks
         
         return []  # Return empty list if no results
-
+        
+    def read_pdf(self, path: str) -> str:
+        reader = PdfReader(path)
+        return "\n".join(page.extract_text() for page in reader.pages)

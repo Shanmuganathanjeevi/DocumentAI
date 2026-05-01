@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="chat-container">
+        <!-- Upload Section -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-box" id="uploadBox">
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    accept=".txt,.md,.pdf"
+                    onchange="handleFileSelect()"
+                >
+                <label for="fileInput" class="file-label">
+                    📁 Click to upload or drag and drop
+                    <span class="file-hint">Supported: TXT, MD, PDF</span>
+                </label>
+                <button id="uploadBtn" onclick="uploadFile()">Upload</button>
+                <div id="uploadStatus" class="status-message"></div>
+            </div>
+
+            <div class="document-info" id="documentInfo" style="display: none;">
+                <p>📋 Current document: <strong id="docName"></strong></p>
+                <button onclick="resetDocument()" class="btn-secondary">Load different document</button>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div class="chat-section" id="chatSection">
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-message">
+                    <h2>Welcome to DocumentAI</h2>
+                    <p>Upload a document to get started.</p>
+                    <ul>
+                        <li>📄 Upload text, markdown, or PDF files</li>
+                        <li>❓ Ask any question about your document</li>
+                        <li>🔍 AI finds relevant sections automatically</li>
+                        <li>✅ Answers are always based on your document</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area" id="inputArea" style="display: none;">
+                <input 
+                    type="text" 
+                    id="questionInput" 
+                    placeholder="Ask a question..."
+                    onkeypress="if(event.key==='Enter') askQuestion()"
+                >
+                <button id="sendBtn" onclick="askQuestion()">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

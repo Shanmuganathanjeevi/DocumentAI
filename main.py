@@ -121,8 +121,8 @@ def run_qa_loop(processor):
         
         # Answer the question
         print("\n🤔 Thinking...")
-        # answer = qa_engine.answer(question)
-        answer = qa_engine.answer_with_context(question)
+        answer = qa_engine.answer(question)
+        # answer = qa_engine.answer_with_context(question)
         
         # Show the answer
         print(f"\n💡 Answer:\n{answer}")
